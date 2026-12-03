@@ -37,7 +37,7 @@ class FinanceTrackerApp:
 
     def run(self):
         while True:
-            console.print(Panel.fit("Personal Finance Tracker 2.0", style="bold green"))
+            console.print(Panel.fit("Personal Finance Tracker", style="bold green"))
             console.print("1. Add Account")
             console.print("2. Add Category")
             console.print("3. Add Transaction")
