@@ -16,7 +16,7 @@ services:
       retries: 10
 
   app:
-    image: ghcr.io/1101-salazar-joaquin/cs333-final:latest
+    image: ${APP_IMAGE:-ghcr.io/1101-salazar-joaquin/cs333-final:latest}
     environment:
       DB_HOST: db
       DB_PORT: 5432
