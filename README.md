@@ -57,3 +57,19 @@ Run the following command:
 - Internet connection
 - Configured DB_PASSWORD repository secret
 
+## Testing Results
+
+### Unit Tests and Code Coverage
+
+- 71 unit tests passed.
+- 99.15% code coverage.
+- Exceeds the required 75% coverage.
+
+![Unit Tests](screenshots/01_Unit_Tests_Coverage.png)
+
+### Integration Tests
+
+- All 7 integration tests passed.
+- Exceeds the minimum requirement of 5 integration tests.
+
+![Integration Tests](screenshots/02_Integration_Tests.png)
