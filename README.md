@@ -1,57 +1,75 @@
-
 # Personal Finance Tracker
 
 ## Project Overview
-
-The Personal Finance Tracker is a Python command-line application that allows users to manage financial accounts, track income and expenses, set monthly budgets, and generate financial reports using PostgreSQL.
-
-This project was enhanced for the CS 333 Final Project by implementing automated testing, CI/CD, Docker containerization, and deployment.
+A Python-based personal finance application that allows users to manage accounts, track transactions, create budgets, and generate financial reports using PostgreSQL.
 
 ## Technologies Used
-
-- Python 3.14
-- PostgreSQL 18
-- pytest and pytest-cov
+- Python
+- PostgreSQL
+- Pytest
+- Pytest-Cov
 - Ruff
 - Git and GitHub
 - GitHub Actions
 - Docker and Docker Compose
 - GitHub Container Registry
 
-## Testing Results
+## Software Testing
+- 71 unit tests
+- 99.15% unit test coverage
+- 7 integration tests
+- 78 total passing tests
+- Automated code quality checks using Ruff
 
-| Metric | Result |
-|---|---:|
-| Unit Tests | 71/71 Passed |
-| Integration Tests | 7/7 Passed |
-| Total Tests | 78/78 Passed |
-| Unit Test Coverage | 99.15% |
-| Required Coverage | 75% |
-| Ruff Linting | Passed |
+## Continuous Integration
+GitHub Actions automatically runs linting, unit tests,
+coverage checks, and integration tests when code is pushed
+or a pull request is opened.
 
-## CI/CD Pipeline
+The minimum required unit test coverage is 75%.
 
-GitHub Actions automatically runs linting, unit tests, coverage verification, and integration tests when changes are pushed to GitHub.
+## Continuous Deployment
+After successful testing on the main branch, GitHub Actions:
 
-After successful CI on the main branch, the Docker image is automatically built and published to GitHub Container Registry.
+1. Builds the Docker image.
+2. Publishes the image to GitHub Container Registry.
+3. Connects to a self-hosted macOS runner.
+4. Pulls the newly published application image.
+5. Starts the PostgreSQL database container.
+6. Creates the application container.
+7. Verifies database connectivity.
 
-## Deployment
+Database credentials are managed securely using GitHub Secrets.
 
-Requirements: Docker, Docker Compose, and a configured .env file.
+## Manual Deployment
+Docker Desktop must be installed and running.
+Configure a local .env file using .env.example.
 
-Copy .env.example to .env and configure the database password.
-
-Run the deployment script:
+Run the following command:
 
 ```bash
-chmod +x deploy.sh
 ./deploy.sh
 ```
 
-The script downloads the published Docker image, starts PostgreSQL, and launches the Finance Tracker.
+## Automated Deployment Requirements
+- Active self-hosted GitHub Actions runner
+- Running Docker Desktop
+- Internet connection
+- Configured DB_PASSWORD repository secret
 
-## Author
+## Testing Results
 
-Joaquin Salazar  
-University of Nevada, Reno  
-CS 333 - Final Project
+### Unit Tests and Code Coverage
+
+- 71 unit tests passed.
+- 99.15% code coverage.
+- Exceeds the required 75% coverage.
+
+![Unit Tests](screenshots/01_Unit_Tests_Coverage.png)
+
+### Integration Tests
+
+- All 7 integration tests passed.
+- Exceeds the minimum requirement of 5 integration tests.
+
+![Integration Tests](screenshots/02_Integration_Tests.png)
